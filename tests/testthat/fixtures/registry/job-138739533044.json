@@ -1,0 +1,162 @@
+{
+ "builder": "r-universe",
+ "job": 138739533044,
+ "package": "limma",
+ "version": "4.0.0",
+ "src_sha256": "0b6f4d67d0e70f59bb3993647a85fdecef66d2532a940df29ae9b2295b2419a0",
+ "config": "linux-release-x86_64",
+ "r": "4.6.2",
+ "check": "NOTE",
+ "time_s": 288,
+ "artifact": "14961036394",
+ "bioc_version": "3.24",
+ "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+ "failure": false,
+ "built_at": "2026-11-24T20:03:46.000Z",
+ "expires_at": "2027-03-04T20:27:11.000Z",
+ "first_obs_ts": "2026-11-24T20:31:05.723Z",
+ "last_obs_ts": "2026-12-08T21:20:57.033Z",
+ "branch": "RELEASE_3_24",
+ "captured": {
+  "log": "done",
+  "check": "done"
+ },
+ "siblings": [
+  {
+   "config": "bioc-checks",
+   "check": "ERROR",
+   "r": "4.6.2",
+   "time_s": 217,
+   "job": 138739533093,
+   "failure": false
+  },
+  {
+   "config": "linux-devel-arm64",
+   "check": "NOTE",
+   "r": "4.7.0",
+   "time_s": 188,
+   "job": 138739532989,
+   "failure": false
+  },
+  {
+   "config": "linux-devel-x86_64",
+   "check": "NOTE",
+   "r": "4.7.0",
+   "time_s": 278,
+   "job": 138739533130,
+   "failure": false
+  },
+  {
+   "config": "linux-release-arm64",
+   "check": "NOTE",
+   "r": "4.6.2",
+   "time_s": 177,
+   "job": 138739533230,
+   "failure": false
+  },
+  {
+   "config": "linux-release-x86_64",
+   "check": "NOTE",
+   "r": "4.6.2",
+   "time_s": 288,
+   "job": 138739533044,
+   "failure": false
+  },
+  {
+   "config": "macos-oldrel-arm64",
+   "check": "NOTE",
+   "r": "4.5.3",
+   "time_s": 190,
+   "job": 138739533051,
+   "failure": false
+  },
+  {
+   "config": "macos-oldrel-x86_64",
+   "check": "NOTE",
+   "r": "4.5.3",
+   "time_s": 438,
+   "job": 138739533148,
+   "failure": false
+  },
+  {
+   "config": "macos-release-arm64",
+   "check": "NOTE",
+   "r": "4.6.2",
+   "time_s": 211,
+   "job": 138739533028,
+   "failure": false
+  },
+  {
+   "config": "macos-release-x86_64",
+   "check": "NOTE",
+   "r": "4.6.2",
+   "time_s": 350,
+   "job": 138739533118,
+   "failure": false
+  },
+  {
+   "config": "source",
+   "check": "OK",
+   "r": "4.6.2",
+   "time_s": 288,
+   "job": 138736532591,
+   "failure": false
+  },
+  {
+   "config": "wasm-release",
+   "check": "OK",
+   "r": "4.6.0",
+   "time_s": 141,
+   "job": 138739532915,
+   "failure": false
+  },
+  {
+   "config": "windows-devel-arm64",
+   "check": "NOTE",
+   "r": "4.7.0",
+   "time_s": 332,
+   "job": 138739533167,
+   "failure": false
+  },
+  {
+   "config": "windows-devel-x86_64",
+   "check": "NOTE",
+   "r": "4.7.0",
+   "time_s": 236,
+   "job": 138739533181,
+   "failure": false
+  },
+  {
+   "config": "windows-oldrel-x86_64",
+   "check": "NOTE",
+   "r": "4.5.3",
+   "time_s": 199,
+   "job": 138739533083,
+   "failure": false
+  },
+  {
+   "config": "windows-release-arm64",
+   "check": "NOTE",
+   "r": "4.6.2",
+   "time_s": 302,
+   "job": 138739533279,
+   "failure": false
+  },
+  {
+   "config": "windows-release-x86_64",
+   "check": "NOTE",
+   "r": "4.6.2",
+   "time_s": 205,
+   "job": 138739533249,
+   "failure": false
+  }
+ ],
+ "last_pass": {
+  "job": 138715569427,
+  "version": "4.0.0",
+  "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+  "check": "NOTE",
+  "r": "4.6.2",
+  "built_at": "2026-11-24T19:25:15.000Z"
+ }
+}

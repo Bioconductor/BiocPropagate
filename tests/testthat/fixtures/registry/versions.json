@@ -1,0 +1,231 @@
+{
+ "release": "3.24",
+ "devel": "3.25",
+ "versions": {
+  "1.6": {
+   "r_minor": "2.1",
+   "role": null,
+   "universe": null
+  },
+  "1.7": {
+   "r_minor": "2.2",
+   "role": null,
+   "universe": null
+  },
+  "1.8": {
+   "r_minor": "2.3",
+   "role": null,
+   "universe": null
+  },
+  "1.9": {
+   "r_minor": "2.4",
+   "role": null,
+   "universe": null
+  },
+  "2.0": {
+   "r_minor": "2.5",
+   "role": null,
+   "universe": null
+  },
+  "2.1": {
+   "r_minor": "2.6",
+   "role": null,
+   "universe": null
+  },
+  "2.2": {
+   "r_minor": "2.7",
+   "role": null,
+   "universe": null
+  },
+  "2.3": {
+   "r_minor": "2.8",
+   "role": null,
+   "universe": null
+  },
+  "2.4": {
+   "r_minor": "2.9",
+   "role": null,
+   "universe": null
+  },
+  "2.5": {
+   "r_minor": "2.10",
+   "role": null,
+   "universe": null
+  },
+  "2.6": {
+   "r_minor": "2.11",
+   "role": null,
+   "universe": null
+  },
+  "2.7": {
+   "r_minor": "2.12",
+   "role": null,
+   "universe": null
+  },
+  "2.8": {
+   "r_minor": "2.13",
+   "role": null,
+   "universe": null
+  },
+  "2.9": {
+   "r_minor": "2.14",
+   "role": null,
+   "universe": null
+  },
+  "2.10": {
+   "r_minor": "2.15",
+   "role": null,
+   "universe": null
+  },
+  "2.11": {
+   "r_minor": "2.15",
+   "role": null,
+   "universe": null
+  },
+  "2.12": {
+   "r_minor": "3.0",
+   "role": null,
+   "universe": null
+  },
+  "2.13": {
+   "r_minor": "3.0",
+   "role": null,
+   "universe": null
+  },
+  "2.14": {
+   "r_minor": "3.1",
+   "role": null,
+   "universe": null
+  },
+  "3.0": {
+   "r_minor": "3.1",
+   "role": null,
+   "universe": null
+  },
+  "3.1": {
+   "r_minor": "3.2",
+   "role": null,
+   "universe": null
+  },
+  "3.2": {
+   "r_minor": "3.2",
+   "role": null,
+   "universe": null
+  },
+  "3.3": {
+   "r_minor": "3.3",
+   "role": null,
+   "universe": null
+  },
+  "3.4": {
+   "r_minor": "3.3",
+   "role": null,
+   "universe": null
+  },
+  "3.5": {
+   "r_minor": "3.4",
+   "role": null,
+   "universe": null
+  },
+  "3.6": {
+   "r_minor": "3.4",
+   "role": null,
+   "universe": null
+  },
+  "3.7": {
+   "r_minor": "3.5",
+   "role": null,
+   "universe": null
+  },
+  "3.8": {
+   "r_minor": "3.5",
+   "role": null,
+   "universe": null
+  },
+  "3.9": {
+   "r_minor": "3.6",
+   "role": null,
+   "universe": null
+  },
+  "3.10": {
+   "r_minor": "3.6",
+   "role": null,
+   "universe": null
+  },
+  "3.11": {
+   "r_minor": "4.0",
+   "role": null,
+   "universe": null
+  },
+  "3.12": {
+   "r_minor": "4.0",
+   "role": null,
+   "universe": null
+  },
+  "3.13": {
+   "r_minor": "4.1",
+   "role": null,
+   "universe": null
+  },
+  "3.14": {
+   "r_minor": "4.1",
+   "role": null,
+   "universe": null
+  },
+  "3.15": {
+   "r_minor": "4.2",
+   "role": null,
+   "universe": null
+  },
+  "3.16": {
+   "r_minor": "4.2",
+   "role": null,
+   "universe": null
+  },
+  "3.17": {
+   "r_minor": "4.3",
+   "role": null,
+   "universe": null
+  },
+  "3.18": {
+   "r_minor": "4.3",
+   "role": null,
+   "universe": null
+  },
+  "3.19": {
+   "r_minor": "4.4",
+   "role": null,
+   "universe": null
+  },
+  "3.20": {
+   "r_minor": "4.4",
+   "role": null,
+   "universe": null
+  },
+  "3.21": {
+   "r_minor": "4.5",
+   "role": null,
+   "universe": null
+  },
+  "3.22": {
+   "r_minor": "4.5",
+   "role": null,
+   "universe": null
+  },
+  "3.23": {
+   "r_minor": "4.6",
+   "role": null,
+   "universe": null
+  },
+  "3.24": {
+   "r_minor": "4.6",
+   "role": "release",
+   "universe": "bioc-release"
+  },
+  "3.25": {
+   "r_minor": "4.7",
+   "role": "devel",
+   "universe": "bioc"
+  }
+ }
+}

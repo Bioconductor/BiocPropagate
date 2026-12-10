@@ -139,3 +139,116 @@ args <- list(
 propagation <- check_propagation(args)
 print(propagation)
 ```
+
+```{r registry-reachable, include = FALSE}
+## evaluate the registry examples only when the registry can be reached, so
+## the vignette also builds offline
+registry_reachable <- tryCatch({
+    req <- httr2::request(
+        paste0(BiocPropagate:::.registry_url(), "/packages/versions.json")
+    )
+    req <- httr2::req_timeout(req, 10)
+    httr2::resp_status(httr2::req_perform(req)) < 400
+}, error = function(e) FALSE)
+```
+
+## Checking a local package against r-universe
+
+These functions read the installed version of a package and compare it
+with the Bioconductor r-universe:
+
+```{r runiverse, eval = FALSE}
+## does the installed version match r-universe's?
+valid_version("BiocCheck")
+## is it a valid version bump over r-universe's?
+is_incremental("BiocCheck")
+## r-universe check results on the supported platforms, and a summary
+runiverse_status("BiocCheck")
+runiverse_ok("BiocCheck")
+```
+
+## The Bioconductor registry
+
+The Bioconductor registry serves package metadata, reverse dependencies and
+r-universe check results as a few JSON files per Bioconductor version.
+
+The registry is **experimental**: it is a shadow deployment and its address
+will change. Set the `BiocPropagate.registry` option or the
+`BIOCPROPAGATE_REGISTRY` environment variable to point at another registry;
+see `?registry`.
+
+Every `version` argument accepts a number (`"3.24"`), `"release"`,
+`"devel"` or a branch name (`"RELEASE_3_24"`).
+
+```{r versions, eval = registry_reachable}
+tail(biocRegistryVersions())
+```
+
+### Package index
+
+`biocPkgIndex()` returns one row per package, with dependencies and reverse
+dependencies as list columns. Reverse dependencies list Bioconductor
+packages only. The index holds the packages the registry publishes, so a
+package blocked from propagating (see `biocGateDecisions()` below) is not
+in it.
+
+```{r index, eval = registry_reachable}
+idx <- biocPkgIndex("release", pkgType = "software")
+limma <- idx[idx$Package == "limma", ]
+limma$Maintainer
+lengths(limma[, c("dependsOnMe", "importsMe", "suggestsMe")])
+```
+
+Filter on `Maintainer` to find a maintainer's packages:
+
+```{r maintainer, eval = registry_reachable}
+core <- idx[grepl("maintainer@bioconductor.org", idx$Maintainer), ]
+head(core$Package)
+```
+
+### Check results and propagation
+
+The registry's gate checks the build status, the check results on each
+platform family, the version bump and the dependencies, and publishes the
+new version only if every rule passes.
+
+`biocCheckResults()` gives the r-universe check result of each package on
+each build configuration, and `biocGateDecisions()` the rules that decided
+whether each package propagates. Both read the same file; fetch it once
+with `biocChecksData()` and pass it as `checks`:
+
+```{r checks, eval = registry_reachable}
+x <- biocChecksData("release", "software")
+x
+res <- biocCheckResults(checks = x, packages = "limma")
+res[, c("config", "r", "check", "gating")]
+
+gate <- biocGateDecisions(checks = x)
+## packages that do not propagate, and why
+head(gate[!gate$ok, c("Package", "rule", "detail")])
+```
+
+`biocPkgRegistryInfo()` summarises one package:
+
+```{r info, eval = registry_reachable}
+biocPkgRegistryInfo("limma")
+```
+
+### Build jobs
+
+Job ids from `biocCheckResults()` lead to a job's check logs and the
+dependency versions it was built against. `biocJobDepsDiff()` lists the
+dependencies whose versions changed since the last passing job of the same
+configuration, a quick way to find what broke a build.
+
+```{r jobs, eval = registry_reachable}
+job <- res$job[res$config %in% "linux-release-x86_64"][1]
+head(biocJobCheckLog(job), 10)
+biocJobDepsDiff(job)
+```
+
+### Caching
+
+The registry functions cache nothing, so every call returns current data. A
+long-running application, such as a Shiny app, should cache results itself
+(for example with `shiny::bindCache()`).

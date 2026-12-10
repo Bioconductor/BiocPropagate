@@ -1,0 +1,538 @@
+{
+ "bioc_version": "3.24",
+ "repo": "bioc",
+ "package": "limma",
+ "current": {
+  "meta": {
+   "devurl": "https://github.com/smythlab/limma",
+   "distro": "resolute",
+   "created": "2026-11-24T20:03:46.000Z",
+   "sysdeps": [
+    {
+     "name": "openblas",
+     "shlib": "liblapack",
+     "source": "openblas",
+     "package": "libopenblas0-pthread",
+     "version": "0.3.32+ds-5",
+     "homepage": "https://www.openblas.net/",
+     "description": "Optimized BLAS (linear algebra) library (shared lib, pthread)"
+    },
+    {
+     "name": "openmp",
+     "shlib": "libgomp",
+     "source": "gcc",
+     "package": "libgomp1",
+     "version": "16-20260322-1ubuntu1",
+     "homepage": "http://gcc.gnu.org/",
+     "description": "GCC OpenMP (GOMP) support library"
+    }
+   ],
+   "buildurl": "https://github.com/r-universe/bioc-release/actions/runs/45476018402",
+   "upstream": "https://github.com/bioc/limma",
+   "bioccheck": {
+    "note": 16,
+    "error": 1,
+    "warning": 6
+   },
+   "vignettes": [
+    {
+     "title": "A brief introduction to limma",
+     "filename": "intro.html"
+    },
+    {
+     "title": "limma User's Guide",
+     "filename": "usersguide.pdf"
+    }
+   ]
+  },
+  "repo": "bioc",
+  "archs": [
+   "linux",
+   "win",
+   "mac"
+  ],
+  "files": {
+   "top": [
+    "DESCRIPTION",
+    "NAMESPACE"
+   ],
+   "other": [
+    "build/vignette.rds",
+    "inst/CITATION",
+    "inst/NEWS.Rd"
+   ],
+   "entries": 325,
+   "instDoc": [
+    "changelog.txt",
+    "intro.html",
+    "intro.R",
+    "intro.Rmd",
+    "usersguide.pdf",
+    "usersguide.Rnw"
+   ],
+   "skipped": []
+  },
+  "origin": "r-universe",
+  "source": {
+   "md5": "40eecc3a0b75376461df74ec02cc12c6",
+   "sha256": "0b6f4d67d0e70f59bb3993647a85fdecef66d2532a940df29ae9b2295b2419a0",
+   "filename": "limma_4.0.0.tar.gz",
+   "size_bytes": 3741450
+  },
+  "git_url": "https://github.com/bioc/limma",
+  "package": "limma",
+  "version": "4.0.0",
+  "binaries": [
+   {
+    "os": "linux",
+    "md5": "0e236474f52fb508839625d77a9f7874",
+    "arch": "arm64",
+    "check": null,
+    "distro": "resolute",
+    "sha256": "958fd660d4f4e945db5623ccabee1ce8b35c09601a47884afe74441f01a91417",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.tar.gz",
+    "size_bytes": 3040713
+   },
+   {
+    "os": "linux",
+    "md5": "1605b759fc944b4fd720a8db71a62ea1",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "resolute",
+    "sha256": "c731c8a8212f6f6128c5c96208655a171f8a42f0d1e096547a792d9686518a48",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.tar.gz",
+    "size_bytes": 3040407
+   },
+   {
+    "os": "linux",
+    "md5": "702d168d74c769f4362b2d080e0fdc33",
+    "arch": "arm64",
+    "check": null,
+    "distro": "resolute",
+    "sha256": "1d332a562340a5e6b1b8b51ef60c500b2d7064b23cf6d4cd0c609eebaf0399cc",
+    "load_ok": null,
+    "r_minor": "4.7",
+    "filename": "limma_4.0.0.tar.gz",
+    "size_bytes": 3038059
+   },
+   {
+    "os": "linux",
+    "md5": "7416608784d7eb1daa50f2e4175c79f4",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "resolute",
+    "sha256": "4fad4125cc352688127422ec376759b86587dc066581b4e26c08e33701743ab4",
+    "load_ok": null,
+    "r_minor": "4.7",
+    "filename": "limma_4.0.0.tar.gz",
+    "size_bytes": 3040527
+   },
+   {
+    "os": "mac",
+    "md5": "7378fda671b3505815fe6d7bee656622",
+    "arch": "arm64",
+    "check": null,
+    "distro": "",
+    "sha256": "f67642a53b0192105f4e13002f4af0e8afa4a50ad93b0de1c58d8184029e2df8",
+    "load_ok": null,
+    "r_minor": "4.5",
+    "filename": "limma_4.0.0.tgz",
+    "size_bytes": 3053437
+   },
+   {
+    "os": "mac",
+    "md5": "21324a746aa42a0403bea0fad6539dfe",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "",
+    "sha256": "ce11a30982473c732cb010a15773ad7d9cede2351162109263c29726b8071c50",
+    "load_ok": null,
+    "r_minor": "4.5",
+    "filename": "limma_4.0.0.tgz",
+    "size_bytes": 3052554
+   },
+   {
+    "os": "mac",
+    "md5": "6810fef5a26d98f7d4971b4d23c4f58f",
+    "arch": "arm64",
+    "check": null,
+    "distro": "",
+    "sha256": "27d177afdafc65df329abb2c720968d491433ee58bb39c864c07c5cc36760390",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.tgz",
+    "size_bytes": 3052808
+   },
+   {
+    "os": "mac",
+    "md5": "b6690dedc0a9ddc490eaad976b25e37c",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "",
+    "sha256": "cc6386227361631e95e8b7a76e9b6e6cf784ef194891fc0dc16cbe3630386df2",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.tgz",
+    "size_bytes": 3052950
+   },
+   {
+    "os": "wasm",
+    "md5": "e2f411ce5c47c551182faf75a9bdc174",
+    "arch": "emscripten",
+    "check": null,
+    "distro": "",
+    "sha256": "d9cf97feab5b25cfca282503e17bc005d9355dea1ba60699343f109fbb41c1f5",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.tar.gz",
+    "size_bytes": 2414715
+   },
+   {
+    "os": "win",
+    "md5": "5970b00e0cc178839bc085bf442df925",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "",
+    "sha256": "805cbb936a930e938a09d60b44b690c230d00a00b572b3cf994789dd393fee52",
+    "load_ok": null,
+    "r_minor": "4.5",
+    "filename": "limma_4.0.0.zip",
+    "size_bytes": 3163407
+   },
+   {
+    "os": "win",
+    "md5": "2360f88e58513408dd90ddcbe195b1ae",
+    "arch": "arm64",
+    "check": null,
+    "distro": "",
+    "sha256": "07922d13466a5afaf82b3406324ad8bd47e759cbe034acaa27bd2aad6ba44e9b",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.zip",
+    "size_bytes": 3041987
+   },
+   {
+    "os": "win",
+    "md5": "84326b7cf5629cfc77252b67e126ec78",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "",
+    "sha256": "fd4e1ddf7edc11706258223ecfbea33a847a94fee5134e0f1ba44137eacc8a6e",
+    "load_ok": null,
+    "r_minor": "4.6",
+    "filename": "limma_4.0.0.zip",
+    "size_bytes": 3163397
+   },
+   {
+    "os": "win",
+    "md5": "988a4574a139967a870aa255b0ebdd1a",
+    "arch": "arm64",
+    "check": null,
+    "distro": "",
+    "sha256": "4973c7672d446d5b183737e401adabfd94cea99f848bd825ce87e10e9e2df690",
+    "load_ok": null,
+    "r_minor": "4.7",
+    "filename": "limma_4.0.0.zip",
+    "size_bytes": 3042980
+   },
+   {
+    "os": "win",
+    "md5": "4cab8929c7d72bc1dc8394db9052f0d8",
+    "arch": "x86_64",
+    "check": null,
+    "distro": "",
+    "sha256": "38dc89e9da2ffc8d026d8fadc3858005fef6a6bbd464e6d940a73df374c0eb17",
+    "load_ok": null,
+    "r_minor": "4.7",
+    "filename": "limma_4.0.0.zip",
+    "size_bytes": 3164328
+   }
+  ],
+  "bioccheck": "ERROR",
+  "git_branch": "RELEASE_3_24",
+  "git_commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+  "description": {
+   "URL": "https://github.com/SmythLab/limma,\nhttps://bioinf.wehi.edu.au/limma/",
+   "Date": "2026-11-14",
+   "Title": "Linear Models for Microarray and Omics Data",
+   "Author": "Gordon Smyth [cre, aut] (ORCID:\n<https://orcid.org/0000-0001-9221-2892>),\nLizhong Chen [aut] (ORCID: <https://orcid.org/0000-0002-8326-6781>),\nMatthew Ritchie [ctb],\nBelinda Phipson [ctb],\nDi Wu [ctb],\nYifang Hu [ctb],\nCharity Law [ctb],\nWei Shi [ctb],\nJames Wettenhall [ctb],\nYunshun Chen [ctb],\nMengbo Li [ctb],\nJeremy Silver [ctb],\nAaron Lun [ctb],\nDavis McCarthy [ctb],\nNatalie Thorne [ctb],\nCarolyn de Graaf [ctb],\nGoknur Giner [ctb],\nAlicia Oshlack [ctb],\nMarcus Davy [ctb],\nMette Langaas [ctb],\nEgil Ferkingstad [ctb],\nFrancois Pepin [ctb],\nDongseok Choi [ctb]",
+   "Depends": "R (>= 3.6.0)",
+   "Imports": "grDevices, graphics, stats, utils, methods, statmod",
+   "License": "GPL (>=2)",
+   "Package": "limma",
+   "Version": "4.0.0",
+   "Packaged": "2026-11-24 20:03:46 UTC; root",
+   "Suggests": "BiasedUrn, ellipse, gplots, knitr, locfit, MASS, splines,\naffy, AnnotationDbi, Biobase, BiocStyle, GO.db, illuminaio,\norg.Hs.eg.db, SummarizedExperiment, vsn",
+   "Authors@R": "c(person(given = \"Gordon\",\nfamily = \"Smyth\",\nrole = c(\"cre\", \"aut\"),\nemail = \"smyth@wehi.edu.au\",\ncomment = c(ORCID = \"0000-0001-9221-2892\")),\nperson(given = \"Lizhong\",\nfamily = \"Chen\",\nrole = \"aut\",\ncomment = c(ORCID = \"0000-0002-8326-6781\")),\nperson(given = \"Matthew\",\nfamily = \"Ritchie\",\nrole = \"ctb\"),\nperson(given = \"Belinda\",\nfamily = \"Phipson\",\nrole = \"ctb\"),\nperson(given = \"Di\",\nfamily = \"Wu\",\nrole = \"ctb\"),\nperson(given = \"Yifang\",\nfamily = \"Hu\",\nrole = \"ctb\"),\nperson(given = \"Charity\",\nfamily = \"Law\",\nrole = \"ctb\"),\nperson(given = \"Wei\",\nfamily = \"Shi\",\nrole = \"ctb\"),\nperson(given = \"James\",\nfamily = \"Wettenhall\",\nrole = \"ctb\"),\nperson(given = \"Yunshun\",\nfamily = \"Chen\",\nrole = \"ctb\"),\nperson(given = \"Mengbo\",\nfamily = \"Li\",\nrole = \"ctb\"),\nperson(given = \"Jeremy\",\nfamily = \"Silver\",\nrole = \"ctb\"),\nperson(given = \"Aaron\",\nfamily = \"Lun\",\nrole = \"ctb\"),\nperson(given = \"Davis\",\nfamily = \"McCarthy\",\nrole = \"ctb\"),\nperson(given = \"Natalie\",\nfamily = \"Thorne\",\nrole = \"ctb\"),\nperson(given = \"Carolyn\",\nfamily = \"de Graaf\",\nrole = \"ctb\"),\nperson(given = \"Goknur\",\nfamily = \"Giner\",\nrole = \"ctb\"),\nperson(given = \"Alicia\",\nfamily = \"Oshlack\",\nrole = \"ctb\"),\nperson(given = \"Marcus\",\nfamily = \"Davy\",\nrole = \"ctb\"),\nperson(given = \"Mette\",\nfamily = \"Langaas\",\nrole = \"ctb\"),\nperson(given = \"Egil\",\nfamily = \"Ferkingstad\",\nrole = \"ctb\"),\nperson(given = \"Francois\",\nfamily = \"Pepin\",\nrole = \"ctb\"),\nperson(given = \"Dongseok\",\nfamily = \"Choi\",\nrole = \"ctb\")\n)",
+   "RemoteRef": "RELEASE_3_24",
+   "RemoteSha": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+   "RemoteUrl": "https://github.com/bioc/limma",
+   "biocViews": "ExonArray, GeneExpression, Transcription,\nAlternativeSplicing, DifferentialExpression,\nDifferentialSplicing, GeneSetEnrichment, DataImport, Bayesian,\nClustering, Regression, TimeCourse, Microarray, MicroRNAArray,\nmRNAMicroarray, OneChannel, ProprietaryPlatforms, TwoChannel,\nSequencing, RNASeq, BatchEffect, MultipleComparison,\nNormalization, Preprocessing, QualityControl,\nBiomedicalInformatics, CellBiology, Cheminformatics,\nEpigenetics, FunctionalGenomics, Genetics, ImmunoOncology,\nMetabolomics, Proteomics, SystemsBiology, Transcriptomics",
+   "Maintainer": "Gordon Smyth <smyth@wehi.edu.au>",
+   "Repository": "Bioconductor 3.24",
+   "Description": "Data analysis, linear models and differential expression\nfor omics data.",
+   "VignetteBuilder": "knitr",
+   "Date/Publication": "2026-11-23 22:27:27 UTC",
+   "NeedsCompilation": "yes"
+  },
+  "published_at": "2026-11-25T21:20:17.084908+00:00",
+  "git_commit_at": "2026-11-23T22:27:27+00:00",
+  "publication_id": 1671
+ },
+ "history": [
+  {
+   "repo": "bioc",
+   "origin": "r-universe",
+   "version": "4.0.0",
+   "src_sha256": "0b6f4d67d0e70f59bb3993647a85fdecef66d2532a940df29ae9b2295b2419a0",
+   "published_at": "2026-11-25T21:20:17.084908+00:00",
+   "superseded_at": null
+  }
+ ],
+ "decisions": [
+  {
+   "repo": "bioc",
+   "archs": [
+    "linux",
+    "win",
+    "mac"
+   ],
+   "origin": "r-universe",
+   "reasons": [
+    {
+     "ok": true,
+     "rule": "build-status",
+     "detail": "success"
+    },
+    {
+     "ok": true,
+     "rule": "families",
+     "detail": "linux,win,mac"
+    },
+    {
+     "ok": true,
+     "rule": "bioccheck",
+     "detail": "ERROR (advisory)"
+    },
+    {
+     "ok": true,
+     "rule": "version-parse",
+     "detail": "4.0.0"
+    },
+    {
+     "ok": true,
+     "rule": "version-gate",
+     "detail": "4.0.0, first publication"
+    },
+    {
+     "ok": true,
+     "rule": "deps"
+    }
+   ],
+   "version": "4.0.0",
+   "propagate": true,
+   "decided_at": "2026-11-25T19:34:26.913064+00:00"
+  }
+ ],
+ "checks": {
+  "gate": {
+   "archs": [
+    "linux",
+    "win",
+    "mac"
+   ],
+   "reasons": [
+    {
+     "ok": true,
+     "rule": "build-status",
+     "detail": "success"
+    },
+    {
+     "ok": true,
+     "rule": "families",
+     "detail": "linux,win,mac"
+    },
+    {
+     "ok": true,
+     "rule": "bioccheck",
+     "detail": "ERROR (advisory)"
+    },
+    {
+     "ok": true,
+     "rule": "version-parse",
+     "detail": "4.0.0"
+    },
+    {
+     "ok": true,
+     "rule": "version-gate",
+     "detail": "4.0.0, first publication"
+    },
+    {
+     "ok": true,
+     "rule": "deps"
+    }
+   ],
+   "version": "4.0.0",
+   "propagate": true,
+   "decided_at": "2026-11-25T19:34:26.913064+00:00"
+  },
+  "jobs": [
+   {
+    "r": "4.6.2",
+    "job": 138739533093,
+    "check": "ERROR",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "bioc-checks",
+    "time_s": 217,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.7.0",
+    "job": 138739532989,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "linux-devel-arm64",
+    "time_s": 188,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.7.0",
+    "job": 138739533130,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "linux-devel-x86_64",
+    "time_s": 278,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138739533230,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "linux-release-arm64",
+    "time_s": 177,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138739533044,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "linux-release-x86_64",
+    "time_s": 288,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.5.3",
+    "job": 138739533051,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "macos-oldrel-arm64",
+    "time_s": 190,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.5.3",
+    "job": 138739533148,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "macos-oldrel-x86_64",
+    "time_s": 438,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138739533028,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "macos-release-arm64",
+    "time_s": 211,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138739533118,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "macos-release-x86_64",
+    "time_s": 350,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138736532591,
+    "check": "OK",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "source",
+    "time_s": 288,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.0",
+    "job": 138739532915,
+    "check": "OK",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "wasm-release",
+    "time_s": 141,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.7.0",
+    "job": 138739533167,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "windows-devel-arm64",
+    "time_s": 332,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.7.0",
+    "job": 138739533181,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "windows-devel-x86_64",
+    "time_s": 236,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.5.3",
+    "job": 138739533083,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "windows-oldrel-x86_64",
+    "time_s": 199,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138739533279,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "windows-release-arm64",
+    "time_s": 302,
+    "version": "4.0.0"
+   },
+   {
+    "r": "4.6.2",
+    "job": 138739533249,
+    "check": "NOTE",
+    "commit": "0f051e3b1e04efb7afe85fafac809ebc13ffb590",
+    "config": "windows-release-x86_64",
+    "time_s": 205,
+    "version": "4.0.0"
+   }
+  ],
+  "repo": "bioc",
+  "failure": null,
+  "package": "limma",
+  "published": {
+   "origin": "r-universe",
+   "version": "4.0.0",
+   "published_at": "2026-11-25T21:20:17.084908+00:00"
+  }
+ }
+}

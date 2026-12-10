@@ -1,0 +1,154 @@
+{
+ "ALL": {
+  "Package": "ALL",
+  "Version": "1.56.0",
+  "Depends": [
+   "R (>= 2.10)",
+   "Biobase (>= 2.5.5)"
+  ],
+  "Suggests": [
+   "rpart"
+  ],
+  "biocViews": [
+   "ExperimentData",
+   "CancerData",
+   "LeukemiaCancerData"
+  ],
+  "Title": "A data package",
+  "Description": "Data of T- and B-cell Acute Lymphocytic Leukemia from the Ritz Laboratory at the DFCI (includes Apr 2004 versions)",
+  "License": "Artistic-2.0",
+  "Author": "Xiaochun Li",
+  "Maintainer": "Robert Gentleman <rgentlem@gmail.com>",
+  "git_branch": "RELEASE_3_24",
+  "source.ver": "src/contrib/ALL_1.56.0.tar.gz",
+  "vignettes": [
+   "vignettes/ALL/inst/doc/ALLintro.pdf"
+  ],
+  "vignetteTitles": [
+   "ALL data intro"
+  ],
+  "hasREADME": false,
+  "hasNEWS": false,
+  "hasINSTALL": false,
+  "hasLICENSE": false,
+  "Rfiles": [
+   "vignettes/ALL/inst/doc/ALLintro.R"
+  ],
+  "suggestsMe": [
+   "a4",
+   "a4Base",
+   "a4Classif",
+   "a4Preproc",
+   "Biobase",
+   "BioNet",
+   "Category",
+   "CellMapper",
+   "ChromHeatMap",
+   "clipper",
+   "esetVis",
+   "genefilter",
+   "GeneSelectMMD",
+   "graphite",
+   "GSAR",
+   "GSEAlm",
+   "keggorthology",
+   "MLInterfaces",
+   "npGSEA",
+   "pathRender",
+   "rScudo",
+   "SNAGEE",
+   "SNAGEEdata",
+   "topGO"
+  ],
+  "importsMe": [
+   "ConsensusClusterPlus"
+  ]
+ },
+ "airway": {
+  "Package": "airway",
+  "Version": "1.34.0",
+  "Depends": [
+   "R (>= 3.5.0)",
+   "SummarizedExperiment"
+  ],
+  "Suggests": [
+   "knitr",
+   "GEOquery",
+   "markdown"
+  ],
+  "biocViews": [
+   "ExperimentData",
+   "SequencingData",
+   "RNASeqData",
+   "GEO"
+  ],
+  "Title": "RangedSummarizedExperiment for RNA-Seq in airway smooth muscle cells, by Himes et al PLoS One 2014",
+  "Description": "This package provides a RangedSummarizedExperiment object of read counts in genes for an RNA-Seq experiment on four human airway smooth muscle cell lines treated with dexamethasone. Details on the gene model and read counting procedure are provided in the package vignette. The citation for the experiment is: Himes BE, Jiang X, Wagner P, Hu R, Wang Q, Klanderman B, Whitaker RM, Duan Q, Lasky-Su J, Nikolos C, Jester W, Johnson M, Panettieri R Jr, Tantisira KG, Weiss ST, Lu Q. 'RNA-Seq Transcriptome Profiling Identifies CRISPLD2 as a Glucocorticoid Responsive Gene that Modulates Cytokine Function in Airway Smooth Muscle Cells.' PLoS One. 2014 Jun 13;9(6):e99625. PMID: 24926665. GEO: GSE52778.",
+  "License": "LGPL",
+  "Author": "Michael Love",
+  "Maintainer": "Michael Love <michaelisaiahlove@gmail.com>",
+  "git_branch": "RELEASE_3_24",
+  "source.ver": "src/contrib/airway_1.34.0.tar.gz",
+  "vignettes": [
+   "vignettes/airway/inst/doc/airway.html"
+  ],
+  "vignetteTitles": [
+   "Airway smooth muscle cells"
+  ],
+  "hasREADME": false,
+  "hasNEWS": false,
+  "hasINSTALL": false,
+  "hasLICENSE": false,
+  "Rfiles": [
+   "vignettes/airway/inst/doc/airway.R"
+  ],
+  "suggestsMe": [
+   "apeglm",
+   "augere.core",
+   "augere.de",
+   "augere.gsea",
+   "awst",
+   "BiocDuckDB",
+   "BioCor",
+   "BiocSet",
+   "CanvasXpressBio",
+   "carnation",
+   "CeTF",
+   "DAssemble",
+   "DelayedArray",
+   "DESeq2",
+   "DNEA",
+   "dominatR",
+   "DuckDBArray",
+   "EnhancedVolcano",
+   "ExperimentSubset",
+   "funOmics",
+   "gg4way",
+   "GSEAlens",
+   "IHW",
+   "IHWpaper",
+   "iSEEde",
+   "iSEEpathways",
+   "iSEEu",
+   "MLInterfaces",
+   "OPWeight",
+   "pathwayPCA",
+   "PCAtools",
+   "PCAtools",
+   "plyxp",
+   "ReducedExperiment",
+   "Rvisdiff",
+   "scToppR",
+   "SummarizedExperiment",
+   "tidybulk",
+   "tidyprint",
+   "tidySummarizedExperiment",
+   "TTMap",
+   "VISTA",
+   "weitrix"
+  ],
+  "importsMe": [
+   "NetActivity"
+  ]
+ }
+}
