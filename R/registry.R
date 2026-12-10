@@ -1,21 +1,27 @@
-#' Bioconductor registry client (experimental)
+#' BiocPropagate: check that Bioconductor packages propagate
 #'
 #' @description
-#' BiocPropagate can read package metadata, reverse dependencies, r-universe
-#' check results and propagation decisions from the Bioconductor registry
-#' (`registry-next`). The registry serves these as a few JSON files per
-#' Bioconductor version.
+#' A new version of a Bioconductor package reaches users only if it
+#' *propagates*: it must build, pass its checks on the supported platforms,
+#' carry a higher version than the one already published, and have its
+#' dependencies available. BiocPropagate checks this in two ways.
 #'
-#' The registry functions complement [runiverse_status()] and
-#' [runiverse_ok()], which query r-universe directly for one package:
-#' the registry adds the propagation gate's decision and the rules behind it
-#' ([biocGateDecisions()]), and covers every package of a repository at once.
+#' Before you push, [valid_version()], [is_incremental()],
+#' [runiverse_status()] and [runiverse_ok()] compare a local package with its
+#' build in the Bioconductor r-universe.
 #'
-#' **These functions are experimental.** The registry is a shadow deployment:
-#' nothing reads from it yet, its hostname will change, and fields may be
-#' added to its responses.
+#' After it builds, the Bioconductor registry (`registry-next`) reports the
+#' propagation gate's decision and the rules behind it
+#' ([biocGateDecisions()]), per-platform check results for a whole repository
+#' ([biocCheckResults()]), the package index with reverse dependencies
+#' ([biocPkgIndex()]), one package's record ([biocPkgRegistryInfo()]) and
+#' build-job details ([biocJob()]).
 #'
-#' @section Base URL:
+#' **The registry functions are experimental.** The registry is a shadow
+#' deployment: nothing reads from it yet, its hostname will change, and
+#' fields may be added to its responses.
+#'
+#' @section Registry base URL:
 #' The registry's base URL is taken, in order, from
 #' * the `BiocPropagate.registry` option,
 #' * the `BIOCPROPAGATE_REGISTRY` environment variable,
@@ -48,9 +54,9 @@
 #'   [biocCheckResults()], [biocGateDecisions()], [biocPkgRegistryInfo()],
 #'   [biocJob()]
 #'
-#' @name registry
-#' @aliases biocpropagate_registry_error
-NULL
+#' @name BiocPropagate-package
+#' @aliases BiocPropagate registry biocpropagate_registry_error
+"_PACKAGE"
 
 .registry_default_url <- "https://bioc-registry-next.seandavi.workers.dev"
 

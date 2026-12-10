@@ -1,5 +1,25 @@
 #' @include api.R
+NULL
 
+#' @title Compare a package's version with its r-universe build
+#'
+#' @description `valid_version()` checks that the installed version of a
+#'   package equals the version r-universe built for the Bioconductor version
+#'   in use (`BiocManager::version()`). `is_incremental()` checks that the
+#'   installed version is a valid bump over r-universe's, i.e. higher than
+#'   it.
+#'
+#' @param pkgName `character(1)` The name of an installed package.
+#'
+#' @return `logical(1)`. `TRUE` when the check passes; otherwise `FALSE`,
+#'   with a warning giving both versions.
+#'
+#' @seealso [runiverse_status()]; the propagation gate's `version-gate` rule
+#'   in [biocGateDecisions()].
+#'
+#' @examplesIf interactive()
+#' valid_version("BiocCheck")
+#' is_incremental("BiocCheck")
 #' @export
 valid_version <- function(pkgName) {
     message("Checking for version number mismatch with r-universe...")
@@ -59,6 +79,7 @@ valid_version <- function(pkgName) {
         identical(version1[, 1L], version2[, 1L])
 }
 
+#' @rdname valid_version
 #' @export
 is_incremental <- function(pkgName) {
     message("Checking for valid version bump compared to r-universe version...")
