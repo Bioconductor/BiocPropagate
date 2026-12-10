@@ -7,22 +7,20 @@ Authors@R: person(
 Description: Provides tools for validating Bioconductor packages through the
     r-universe ecosystem. Functions check for version consistency between a
     local package and its r-universe counterpart, enforce proper version bump
-    rules, and report build and check status across platforms. An experimental
-    client for the Bioconductor registry returns the package index with
-    reverse dependencies, r-universe check results for whole repositories, the
-    propagation gate's decisions and the rules behind them, and details of
-    individual build jobs.
+    rules, and report build and check status across platforms. Experimental
+    functions built on the Bioconductor registry return r-universe check
+    results for whole repositories, the propagation gate's decisions and the
+    rules behind them, and one package's publication record.
 License: Artistic-2.0
 Depends: R (>= 4.6.0)
 Imports:
     base64enc,
     BiocManager,
+    BiocRegistry,
     BiocBaseUtils,
     glue,
-    httr2,
     jsonlite,
     rjsoncons,
-    stats,
     tibble,
     utils,
     vctrs,
@@ -31,6 +29,7 @@ Suggests:
     BiocStyle,
     curl,
     gh,
+    httr2,
     knitr,
     rmarkdown,
     testthat (>= 3.0.0),
@@ -41,19 +40,18 @@ Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr
 Collate: 
+    'BiocPropagate-package.R'
     'api.R'
     'biocCheckResults.R'
-    'biocJob.R'
-    'biocPkgIndex.R'
     'biocPkgRegistryInfo.R'
     'bioc_pkg_data.R'
     'criteria.R'
     'filters.R'
     'propagation.R'
-    'registry.R'
     'runiverse_status.R'
     'source_checks.R'
     'utilities.R'
+    'utils-registry.R'
     'valid_version.R'
     'version.R'
 Config/roxygen2/version: 8.1.2

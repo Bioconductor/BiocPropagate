@@ -1,5 +1,8 @@
 ## Offline mock of the Bioconductor registry for test_registry.R.
 ##
+## BiocPropagate reads the registry through BiocRegistry, whose base URL is
+## the BiocRegistry.url option; httr2's mock applies to its requests too.
+##
 ## local_registry_mock() points BiocPropagate at a fake host and answers every
 ## request from tests/testthat/fixtures/registry/. It returns an environment
 ## whose `urls` records each request made, so tests can count them.
@@ -15,16 +18,9 @@ registry_fixture <- function(file) {
 
 .registry_fixture_routes <- c(
     "packages/versions.json" = "versions.json",
-    "api/v1/metadata/3.24/packages.json?repo=bioc" = "packages-3.24-bioc.json",
-    "api/v1/metadata/3.24/packages.json?repo=data%2Fexperiment" =
-        "packages-3.24-data-experiment.json",
     "packages/3.25/bioc/checks.json" = "checks-3.25-bioc.json",
     "api/v1/packages/release/limma" = "pkg-3.24-limma.json",
-    "api/v1/packages/3.24/limma" = "pkg-3.24-limma.json",
-    "api/v1/jobs/138739533044" = "job-138739533044.json",
-    "builds/138739533044" = "builds-138739533044.json",
-    "builds/138715569427" = "builds-138715569427.json",
-    "checks/138739533044" = "checklog-138739533044.json"
+    "api/v1/packages/3.24/limma" = "pkg-3.24-limma.json"
 )
 
 json_response <- function(body, status = 200L) {
@@ -39,7 +35,7 @@ local_registry_mock <- function(overrides = list(), env = parent.frame()) {
     log <- new.env(parent = emptyenv())
     log$urls <- character()
     withr::local_options(
-        BiocPropagate.registry = .registry_test_host, .local_envir = env
+        BiocRegistry.url = .registry_test_host, .local_envir = env
     )
     httr2::local_mocked_responses(function(req) {
         log$urls <- c(log$urls, req$url)

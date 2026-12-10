@@ -1,30 +1,18 @@
-## fetch checks.json for each repository, in parallel
-.registry_checks <- function(version, repos) {
-    paths <- paste0("packages/", version, "/", unname(repos), "/checks.json")
-    res <- .registry_json_many(paths)
-    res <- lapply(res, function(x) {
-        pkgs <- if (is.null(x)) list() else x[["packages"]]
-        if (is.null(pkgs)) list() else pkgs
-    })
-    names(res) <- names(repos)
-    structure(
-        res, class = "biocRegistryChecks", version = version, repos = repos
-    )
-}
-
-#' Check results and propagation decisions from the registry (experimental)
+#' Check results and propagation decisions (experimental)
 #'
-#' Read the registry's `checks.json`: for each package, the r-universe
-#' check result of every build configuration, the propagation (gate)
-#' decision and the rules behind it, and any build of a newer commit that
-#' failed. See [registry] for the registry's status and configuration.
+#' Tables of the Bioconductor registry's view of each package: the
+#' r-universe check result of every build configuration, and the
+#' propagation gate's decision with the rules behind it. A package
+#' propagates, i.e. its new version reaches users, only if every rule
+#' passes. The data come from the registry's `checks.json`, read with
+#' [BiocRegistry::biocChecksData()]; see [BiocRegistry::registry] for the
+#' registry's status and configuration.
 #'
-#' `biocCheckResults()` and `biocGateDecisions()` read the same file. To
-#' get both without fetching it twice, fetch it once with
-#' `biocChecksData()` and pass the result as `checks`:
+#' Both functions read the same file. To get both tables without fetching
+#' it twice, fetch it once and pass it as `checks`:
 #'
 #' ```
-#' x <- biocChecksData("release")
+#' x <- BiocRegistry::biocChecksData("release")
 #' biocCheckResults(checks = x)
 #' biocGateDecisions(checks = x)
 #' ```
@@ -32,42 +20,33 @@
 #' When `checks` is given, no request is made and `version` and `pkgType`
 #' are taken from it.
 #'
-#' @inheritParams biocPkgIndex
-#'
-#' @param pkgType `character()` One or more of `"software"`,
-#'   `"data-experiment"`, `"data-annotation"`, `"workflows"` and `"books"`.
-#'   Defaults to `"software"`. Several repositories are fetched in parallel.
+#' @inheritParams BiocRegistry::biocChecksData
 #'
 #' @param packages `character()` Package names to keep, or `NULL` (the
 #'   default) for all packages.
 #'
-#' @param checks A `biocRegistryChecks` object from `biocChecksData()`, or
-#'   `NULL` to fetch the data.
-#'
-#' @return `biocChecksData()`: a `biocRegistryChecks` object, the parsed
-#'   `checks.json` of each repository, for `checks =`.
+#' @param checks A `biocRegistryChecks` object from
+#'   [BiocRegistry::biocChecksData()], or `NULL` to fetch the data.
 #'
 #' @family registry
 #'
 #' @examples
-#' x <- biocChecksData("release", "software")
+#' x <- BiocRegistry::biocChecksData("release", "software")
 #' res <- biocCheckResults(packages = "limma", checks = x)
 #' res[, c("Package", "config", "check")]
 #' gate <- biocGateDecisions(checks = x)
 #' ## packages blocked from propagating, and why
 #' gate[!gate$ok, c("Package", "rule", "detail")]
-#' @export
-biocChecksData <- function(version = "release", pkgType = "software") {
-    repos <- .registry_pkgtypes(pkgType)
-    version <- .registry_version(version)
-    .registry_checks(version, repos)
-}
+#' @name biocCheckResults
+NULL
 
 .registry_checks_arg <- function(checks, version, pkgType) {
     if (is.null(checks))
-        return(biocChecksData(version = version, pkgType = pkgType))
+        return(
+            BiocRegistry::biocChecksData(version = version, pkgType = pkgType)
+        )
     if (!inherits(checks, "biocRegistryChecks"))
-        stop("'checks' must be an object from biocChecksData()")
+        stop("'checks' must be an object from BiocRegistry::biocChecksData()")
     checks
 }
 
@@ -104,7 +83,7 @@ biocChecksData <- function(version = "release", pkgType = "software") {
     )
 }
 
-#' @rdname biocChecksData
+#' @rdname biocCheckResults
 #'
 #' @return `biocCheckResults()`: a `tibble`, one row per package and build
 #'   configuration, with columns `Package`, `pkgType`, `config`, `version`
@@ -159,7 +138,7 @@ biocCheckResults <- function(
     )
 }
 
-#' @rdname biocChecksData
+#' @rdname biocCheckResults
 #'
 #' @return `biocGateDecisions()`: a `tibble`, one row per package and gate
 #'   rule, with columns `Package`, `pkgType`, `version` (the version the
@@ -191,15 +170,4 @@ biocGateDecisions <- function(
     attr(res, "version") <- attr(checks, "version")
     attr(res, "pkgType") <- names(repos)
     res
-}
-
-#' @export
-print.biocRegistryChecks <- function(x, ...) {
-    n <- vapply(unclass(x), length, integer(1L))
-    cat(
-        "<biocRegistryChecks> Bioconductor ", attr(x, "version"), ": ",
-        paste0(n, " ", names(n), collapse = ", "), " packages\n",
-        sep = ""
-    )
-    invisible(x)
 }

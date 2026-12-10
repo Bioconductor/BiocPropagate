@@ -23,8 +23,8 @@ record of the package in that version.
 The registry's record of one package in one Bioconductor version: its
 repository, current publication, publication history, latest gate
 decisions and its entry in \code{checks.json}, so a package that is not
-published says why. See \link{registry} for the registry's status and
-configuration.
+published says why. See \link[BiocRegistry:registry]{BiocRegistry::registry} for the registry's
+status and configuration.
 }
 \examples{
 info <- biocPkgRegistryInfo("limma")
@@ -33,9 +33,6 @@ info$current$version
 }
 \seealso{
 Other registry:
-\code{\link[=biocChecksData]{biocChecksData()}},
-\code{\link[=biocJob]{biocJob()}},
-\code{\link[=biocPkgIndex]{biocPkgIndex()}},
-\code{\link[=biocRegistryVersions]{biocRegistryVersions()}}
+\code{\link[=biocCheckResults]{biocCheckResults()}}
 }
 \concept{registry}

@@ -18,7 +18,7 @@ network_disabled <- function() {
         return(.registry_reachable_cache$ok)
     ok <- tryCatch({
         req <- httr2::request(
-            paste0(BiocPropagate:::.registry_url(), "/packages/versions.json")
+            paste0(BiocRegistry::registryURL(), "/packages/versions.json")
         )
         req <- httr2::req_options(req, timeout_ms = timeout_sec * 1000)
         req <- httr2::req_method(req, "HEAD")

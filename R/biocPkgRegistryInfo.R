@@ -3,12 +3,12 @@
 #' The registry's record of one package in one Bioconductor version: its
 #' repository, current publication, publication history, latest gate
 #' decisions and its entry in `checks.json`, so a package that is not
-#' published says why. See [registry] for the registry's status and
-#' configuration.
+#' published says why. See [BiocRegistry::registry] for the registry's
+#' status and configuration.
 #'
 #' @param pkg `character(1)` A package name (case sensitive).
 #'
-#' @inheritParams biocPkgIndex
+#' @inheritParams BiocRegistry::biocPkgIndex
 #'
 #' @return A list of class `biocRegistryPkg`, the parsed response, with
 #'   elements `bioc_version`, `repo`, `package`, `current` (`NULL` when
@@ -32,7 +32,9 @@ biocPkgRegistryInfo <- function(pkg, version = "release") {
     ## the endpoint resolves 'release' / 'devel' / branch names itself and
     ## the response carries the version number, so no versions.json lookup
     version <- as.character(version)
-    res <- .registry_json(paste0("api/v1/packages/", version, "/", pkg))
+    res <- BiocRegistry::registryJSON(
+        paste0("api/v1/packages/", version, "/", pkg)
+    )
     if (is.null(res)) {
         message(
             "The Bioconductor registry has no record of '", pkg,

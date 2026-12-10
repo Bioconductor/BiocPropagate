@@ -1,17 +1,13 @@
 # BiocPropagate 0.99.2
 
-* New, experimental client for the Bioconductor registry (see `?registry`),
-  merged from a BiocPkgTools branch:
-  * `biocRegistryVersions()` lists Bioconductor versions and their roles.
-  * `biocPkgIndex()` returns package metadata, dependencies and Bioconductor
-    reverse dependencies.
-  * `biocChecksData()`, `biocCheckResults()` and `biocGateDecisions()` return
-    r-universe check results and the propagation gate's decisions for whole
-    repositories.
+* New, experimental functions built on the Bioconductor registry, read
+  through the BiocRegistry package:
+  * `biocCheckResults()` returns r-universe check results for whole
+    repositories, one row per package and build configuration.
+  * `biocGateDecisions()` returns the propagation gate's decision for each
+    package and the rules behind it.
   * `biocPkgRegistryInfo()` summarises one package's registry record.
-  * `biocJob()`, `biocJobCheckLog()`, `biocJobBuildEnv()` and
-    `biocJobDepsDiff()` inspect r-universe build jobs.
-  * The base URL is set with the `BiocPropagate.registry` option or the
-    `BIOCPROPAGATE_REGISTRY` environment variable. Nothing is cached.
+  * Both tables accept a `BiocRegistry::biocChecksData()` object as
+    `checks =`, so the data are fetched once.
 * `valid_version()` and `is_incremental()` are now documented.
 * Added a vignette and a test suite.
