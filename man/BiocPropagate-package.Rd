@@ -9,7 +9,7 @@
 A new version of a Bioconductor package reaches users only if it
 \emph{propagates}: it must build, pass its checks on the supported platforms,
 carry a higher version than the one already published, and have its
-dependencies available. BiocPropagate checks this in two ways.
+dependencies available. BiocPropagate checks this.
 
 \code{\link[=check_propagation]{check_propagation()}} evaluates a package's r-universe jobs against
 Bioconductor's propagation criteria: package-level gates (vignettes,
@@ -17,17 +17,8 @@ version, no large files, no \code{Remotes}, ...) and per-platform criteria. The
 criteria can be changed with \code{\link[=register_criterion]{register_criterion()}} and
 \code{\link[=unregister_gates]{unregister_gates()}}; see \code{\link[=default_criteria]{default_criteria()}}.
 
-After it builds, the Bioconductor registry reports the propagation gate's
-decision and the rules behind it (\code{\link[=biocGateDecisions]{biocGateDecisions()}}), per-platform
-check results for a whole repository (\code{\link[=biocCheckResults]{biocCheckResults()}}) and one
-package's record (\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}}). These functions read the
-registry through the BiocRegistry package, which also provides the package
-index, build-job details and the registry's configuration; see
-\link[BiocRegistry:registry]{BiocRegistry::registry}.
-
-\strong{The registry functions are experimental.} The registry is a shadow
-deployment: nothing reads from it yet, its hostname will change, and
-fields may be added to its responses.
+To see the decision the Bioconductor registry made for a package that
+has already been built, use \code{BiocRegistry::biocGateDecisions()}.
 }
 \author{
 \strong{Maintainer}: Marcel Ramos \email{marcel.ramos@sph.cuny.edu}

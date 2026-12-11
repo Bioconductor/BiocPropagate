@@ -4,7 +4,7 @@
 #' A new version of a Bioconductor package reaches users only if it
 #' *propagates*: it must build, pass its checks on the supported platforms,
 #' carry a higher version than the one already published, and have its
-#' dependencies available. BiocPropagate checks this in two ways.
+#' dependencies available. BiocPropagate checks this.
 #'
 #' [check_propagation()] evaluates a package's r-universe jobs against
 #' Bioconductor's propagation criteria: package-level gates (vignettes,
@@ -12,17 +12,8 @@
 #' criteria can be changed with [register_criterion()] and
 #' [unregister_gates()]; see [default_criteria()].
 #'
-#' After it builds, the Bioconductor registry reports the propagation gate's
-#' decision and the rules behind it ([biocGateDecisions()]), per-platform
-#' check results for a whole repository ([biocCheckResults()]) and one
-#' package's record ([biocPkgRegistryInfo()]). These functions read the
-#' registry through the BiocRegistry package, which also provides the package
-#' index, build-job details and the registry's configuration; see
-#' [BiocRegistry::registry].
-#'
-#' **The registry functions are experimental.** The registry is a shadow
-#' deployment: nothing reads from it yet, its hostname will change, and
-#' fields may be added to its responses.
+#' To see the decision the Bioconductor registry made for a package that
+#' has already been built, use `BiocRegistry::biocGateDecisions()`.
 #'
 #' @name BiocPropagate-package
 #' @aliases BiocPropagate

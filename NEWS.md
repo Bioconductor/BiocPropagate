@@ -6,6 +6,10 @@
   check-status rules they applied to a locally installed package.
 * `base64enc`, `BiocBaseUtils` and `rjsoncons` are no longer imported,
   `gh` is no longer suggested, and `jsonlite` moves to Suggests.
+* `biocCheckResults()`, `biocGateDecisions()` and `biocPkgRegistryInfo()`
+  move to the BiocRegistry package, which BiocPropagate no longer imports.
+  `tibble` and `vctrs` are no longer imported, and `httr2` and `withr` are
+  no longer suggested.
 
 # BiocPropagate 0.99.7
 

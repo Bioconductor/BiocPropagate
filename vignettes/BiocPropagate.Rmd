@@ -140,71 +140,9 @@ propagation <- check_propagation(args)
 print(propagation)
 ```
 
-```{r registry-reachable, include = FALSE}
-## evaluate the registry examples only when the registry can be reached, so
-## the vignette also builds offline
-registry_reachable <- tryCatch({
-    req <- httr2::request(
-        paste0(BiocRegistry::registryURL(), "/packages/versions.json")
-    )
-    req <- httr2::req_timeout(req, 10)
-    httr2::resp_status(httr2::req_perform(req)) < 400
-}, error = function(e) FALSE)
-```
+## Decisions from the Bioconductor registry
 
-## Propagation decisions from the Bioconductor registry
-
-The Bioconductor registry records, for every package, the r-universe check
-results on each build configuration and the propagation gate's decision.
-BiocPropagate reads it through the `BiocRegistry` package, which also
-provides the package index and build-job details.
-
-The registry is **experimental**: it is a shadow deployment and its address
-will change. Set the `BiocRegistry.url` option or the `BIOCREGISTRY_URL`
-environment variable to point at another registry; see
-`?BiocRegistry::registry`.
-
-Every `version` argument accepts a number (`"3.24"`), `"release"`,
-`"devel"` or a branch name (`"RELEASE_3_24"`).
-
-### Check results and gate decisions
-
-The registry runs its own propagation gate on r-universe builds. Unlike
-`check_propagation()` above, which evaluates criteria locally, these
-functions report the decision the registry made: it checks the build
-status, the check results on each platform family, the version bump and
-the dependencies, and publishes the new version only if every rule
-passes.
-
-`biocCheckResults()` gives the r-universe check result of each package on
-each build configuration, and `biocGateDecisions()` the rules that decided
-whether each package propagates. Both read the same file; fetch it once
-with `BiocRegistry::biocChecksData()` and pass it as `checks`:
-
-```{r checks, eval = registry_reachable}
-x <- BiocRegistry::biocChecksData("release", "software")
-res <- biocCheckResults(checks = x, packages = "limma")
-res[, c("config", "r", "check", "gating", "propagate")]
-
-gate <- biocGateDecisions(checks = x)
-## packages that do not propagate, and why
-head(gate[!gate$ok, c("Package", "rule", "detail")])
-```
-
-### One package
-
-`biocPkgRegistryInfo()` summarises one package: what is published, the
-gate's verdict and any failing build configurations.
-
-```{r info, eval = registry_reachable}
-biocPkgRegistryInfo("limma")
-```
-
-To dig into a failing build, the job ids in `biocCheckResults()` work with
-`BiocRegistry::biocJobCheckLog()` and `BiocRegistry::biocJobDepsDiff()`.
-
-### Caching
-
-The registry functions cache nothing, so every call returns current data. A
-long-running application, such as a Shiny app, should cache results itself
-(for example with `shiny::bindCache()`).
+`check_propagation()` evaluates the criteria locally. The Bioconductor
+registry also records the decision its own propagation gate made for each
+package; the `BiocRegistry` package reports it, with
+`biocGateDecisions()`, `biocCheckResults()` and `biocPkgRegistryInfo()`.
