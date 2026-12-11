@@ -121,7 +121,7 @@ which is exempt from `no_large_files`.
 ```{r example}
 library(BiocPropagate)
 
-pkg <- jsonlite::fromJSON("https://bioc-release.r-universe.dev/flowCore/json")
+pkg <- jsonlite::fromJSON("https://bioc-release.r-universe.dev/api/packages/flowCore")
 
 dir <- tempfile()
 dir.create(dir)
