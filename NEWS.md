@@ -1,4 +1,4 @@
-# BiocPropagate 0.99.2
+# BiocPropagate 0.99.7
 
 * New, experimental functions built on the Bioconductor registry, read
   through the BiocRegistry package:
@@ -10,4 +10,5 @@
   * Both tables accept a `BiocRegistry::biocChecksData()` object as
     `checks =`, so the data are fetched once.
 * `valid_version()` and `is_incremental()` are now documented.
-* Added a vignette and a test suite.
+* The vignette covers the registry functions and the r-universe pre-flight
+  checks (`valid_version()`, `is_incremental()`, `runiverse_status()`).
