@@ -152,21 +152,6 @@ registry_reachable <- tryCatch({
 }, error = function(e) FALSE)
 ```
 
-## Checking a local package against r-universe
-
-These functions read the installed version of a package and compare it
-with the Bioconductor r-universe:
-
-```{r runiverse, eval = FALSE}
-## does the installed version match r-universe's?
-valid_version("BiocCheck")
-## is it a valid version bump over r-universe's?
-is_incremental("BiocCheck")
-## r-universe check results on the supported platforms, and a summary
-runiverse_status("BiocCheck")
-runiverse_ok("BiocCheck")
-```
-
 ## Propagation decisions from the Bioconductor registry
 
 The Bioconductor registry records, for every package, the r-universe check

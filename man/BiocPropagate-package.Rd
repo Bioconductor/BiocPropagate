@@ -9,17 +9,13 @@
 A new version of a Bioconductor package reaches users only if it
 \emph{propagates}: it must build, pass its checks on the supported platforms,
 carry a higher version than the one already published, and have its
-dependencies available. BiocPropagate checks this in three ways.
+dependencies available. BiocPropagate checks this in two ways.
 
 \code{\link[=check_propagation]{check_propagation()}} evaluates a package's r-universe jobs against
 Bioconductor's propagation criteria: package-level gates (vignettes,
 version, no large files, no \code{Remotes}, ...) and per-platform criteria. The
 criteria can be changed with \code{\link[=register_criterion]{register_criterion()}} and
 \code{\link[=unregister_gates]{unregister_gates()}}; see \code{\link[=default_criteria]{default_criteria()}}.
-
-Before you push, \code{\link[=valid_version]{valid_version()}}, \code{\link[=is_incremental]{is_incremental()}},
-\code{\link[=runiverse_status]{runiverse_status()}} and \code{\link[=runiverse_ok]{runiverse_ok()}} compare a local package with its
-build in the Bioconductor r-universe.
 
 After it builds, the Bioconductor registry reports the propagation gate's
 decision and the rules behind it (\code{\link[=biocGateDecisions]{biocGateDecisions()}}), per-platform

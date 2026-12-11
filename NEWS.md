@@ -1,3 +1,12 @@
+# BiocPropagate 0.99.8
+
+* Removed the r-universe pre-flight checks `valid_version()`,
+  `is_incremental()`, `runiverse_status()` and `runiverse_ok()`. The
+  propagation gates in `check_propagation()` cover the version-bump and
+  check-status rules they applied to a locally installed package.
+* `base64enc`, `BiocBaseUtils` and `rjsoncons` are no longer imported,
+  `gh` is no longer suggested, and `jsonlite` moves to Suggests.
+
 # BiocPropagate 0.99.7
 
 * New, experimental functions built on the Bioconductor registry, read

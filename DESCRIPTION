@@ -1,26 +1,22 @@
 Package: BiocPropagate
 Title: Validate Bioconductor Package Versions and Build Status via R-Universe
-Version: 0.99.7
+Version: 0.99.8
 Authors@R: person(
     "Marcel", "Ramos", , "marcel.ramos@sph.cuny.edu", role = c("aut", "cre")
     )
 Description: Provides tools for validating Bioconductor packages through the
-    r-universe ecosystem. Functions check for version consistency between a
-    local package and its r-universe counterpart, enforce proper version bump
-    rules, and report build and check status across platforms. Experimental
+    r-universe ecosystem. Functions evaluate a package's r-universe build jobs
+    against Bioconductor's propagation criteria: package-level gates, such as
+    a valid version bump, and per-platform check status. Experimental
     functions built on the Bioconductor registry return r-universe check
     results for whole repositories, the propagation gate's decisions and the
     rules behind them, and one package's publication record.
 License: Artistic-2.0
 Depends: R (>= 4.6.0)
 Imports:
-    base64enc,
     BiocManager,
     BiocRegistry,
-    BiocBaseUtils,
     glue,
-    jsonlite,
-    rjsoncons,
     tibble,
     utils,
     vctrs,
@@ -30,8 +26,8 @@ Remotes:
 Suggests:
     BiocStyle,
     curl,
-    gh,
     httr2,
+    jsonlite,
     knitr,
     rmarkdown,
     testthat (>= 3.0.0),
@@ -43,17 +39,13 @@ Roxygen: list(markdown = TRUE)
 VignetteBuilder: knitr
 Collate: 
     'BiocPropagate-package.R'
-    'api.R'
     'biocCheckResults.R'
     'biocPkgRegistryInfo.R'
     'bioc_pkg_data.R'
     'criteria.R'
-    'filters.R'
     'propagation.R'
-    'runiverse_status.R'
     'source_checks.R'
     'utilities.R'
     'utils-registry.R'
-    'valid_version.R'
     'version.R'
 Config/roxygen2/version: 8.1.2

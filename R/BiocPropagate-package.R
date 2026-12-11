@@ -4,17 +4,13 @@
 #' A new version of a Bioconductor package reaches users only if it
 #' *propagates*: it must build, pass its checks on the supported platforms,
 #' carry a higher version than the one already published, and have its
-#' dependencies available. BiocPropagate checks this in three ways.
+#' dependencies available. BiocPropagate checks this in two ways.
 #'
 #' [check_propagation()] evaluates a package's r-universe jobs against
 #' Bioconductor's propagation criteria: package-level gates (vignettes,
 #' version, no large files, no `Remotes`, ...) and per-platform criteria. The
 #' criteria can be changed with [register_criterion()] and
 #' [unregister_gates()]; see [default_criteria()].
-#'
-#' Before you push, [valid_version()], [is_incremental()],
-#' [runiverse_status()] and [runiverse_ok()] compare a local package with its
-#' build in the Bioconductor r-universe.
 #'
 #' After it builds, the Bioconductor registry reports the propagation gate's
 #' decision and the rules behind it ([biocGateDecisions()]), per-platform
