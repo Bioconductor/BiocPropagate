@@ -25,6 +25,8 @@ Imports:
     utils,
     vctrs,
     yaml
+Remotes:
+    LiNk-NY/BiocRegistry
 Suggests:
     BiocStyle,
     curl,
