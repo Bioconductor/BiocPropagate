@@ -5,3 +5,4 @@
 *.Rproj
 .claude
 .positai
+*_cache
