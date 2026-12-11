@@ -138,24 +138,24 @@ args <- list(
 
 propagation <- check_propagation(args)
 #> propagation check failed for flowCore -- gate 'package_version': version 2.26.0 is not a valid propagation over 2.26.0
-#> propagation check failed for flowCore -- gate 'no_gitlfs': Package uses gitlfs: FALSE
 print(propagation)
-#>             job time                config     r   check    artifact propagate
-#> 1  138807806400  182           bioc-checks 4.6.2 WARNING 14969650972        NA
-#> 2  138807806501  232     linux-devel-arm64 4.7.0 WARNING 14969905697        NA
-#> 3  138807806512  308    linux-devel-x86_64 4.7.0 WARNING 14970030626        NA
-#> 4  138807806428  223   linux-release-arm64 4.6.2 WARNING 14968114590     FALSE
-#> 5  138807806382  355  linux-release-x86_64 4.6.2 WARNING 14968284894     FALSE
-#> 6  138807806695  213    macos-oldrel-arm64 4.5.3 WARNING 14969311909        NA
-#> 7  138807806593  338   macos-oldrel-x86_64 4.5.3 WARNING 14969002577        NA
-#> 8  138807806594  235   macos-release-arm64 4.6.2 WARNING 14968633944     FALSE
-#> 9  138807806637  403  macos-release-x86_64 4.6.2 WARNING 14969927422     FALSE
-#> 10 138805081313  289                source 4.6.2      OK 14969365436        NA
-#> 11 138807806352  129          wasm-release 4.6.0    FAIL                    NA
-#> 12 138807806658  432   windows-devel-arm64 4.7.0 WARNING 14968269962        NA
-#> 13 138807806614  273  windows-devel-x86_64 4.7.0 WARNING 14969950713        NA
-#> 14 138807806445  258 windows-oldrel-x86_64 4.5.3 WARNING 14970065437        NA
-#>  [ reached 'max' / getOption("max.print") -- omitted 2 rows ]
+#>             job time                 config     r   check    artifact propagate
+#> 1  138807806400  182            bioc-checks 4.6.2 WARNING 14969650972        NA
+#> 2  138807806501  232      linux-devel-arm64 4.7.0 WARNING 14969905697        NA
+#> 3  138807806512  308     linux-devel-x86_64 4.7.0 WARNING 14970030626        NA
+#> 4  138807806428  223    linux-release-arm64 4.6.2 WARNING 14968114590     FALSE
+#> 5  138807806382  355   linux-release-x86_64 4.6.2 WARNING 14968284894     FALSE
+#> 6  138807806695  213     macos-oldrel-arm64 4.5.3 WARNING 14969311909        NA
+#> 7  138807806593  338    macos-oldrel-x86_64 4.5.3 WARNING 14969002577        NA
+#> 8  138807806594  235    macos-release-arm64 4.6.2 WARNING 14968633944     FALSE
+#> 9  138807806637  403   macos-release-x86_64 4.6.2 WARNING 14969927422     FALSE
+#> 10 138805081313  289                 source 4.6.2      OK 14969365436        NA
+#> 11 138807806352  129           wasm-release 4.6.0    FAIL                    NA
+#> 12 138807806658  432    windows-devel-arm64 4.7.0 WARNING 14968269962        NA
+#> 13 138807806614  273   windows-devel-x86_64 4.7.0 WARNING 14969950713        NA
+#> 14 138807806445  258  windows-oldrel-x86_64 4.5.3 WARNING 14970065437        NA
+#> 15 138807806517  461  windows-release-arm64 4.6.2 WARNING 14968886874     FALSE
+#> 16 138807806691  316 windows-release-x86_64 4.6.2 WARNING 14969216271     FALSE
 ```
 
 ## Decisions from the Bioconductor registry
