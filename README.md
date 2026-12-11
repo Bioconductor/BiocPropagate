@@ -1,40 +1,125 @@
+
 # BiocPropagate
 
-This package evaluates the Bioconductor R Universe build by Bioconductor
+The purpose of this package is to consolidate propagation decisions
+given the package build results in R Universe and Bioconductor
 propagation criteria.
 
-In general, there are two types of criteria. At the package-level, gates
-evaluate criteria, such as a valid version bump, as opposed to platform criteria,
-which check, for example, that a platform passed `R CMD check`. All gates are
-checked. By default, it checks the following the propagation criteria
+## Checking propagation
 
-```
-> library(BiocPropagate)
-> dc <- default_criteria()
-> names(dc$gates)
-[1] "vignettes"          "package_version"    "no_large_files"    
-[4] "no_remotes"         "no_secrets"
-> names(dc$platform)
-[1] "status"           "unsupported"      "platform_version"
-```
+`check_propagation(args)` where `args` is a named list passing
 
-where `vignettes` expects a passing `R CMD check` on source, `package_version`
-checks for a valid version bump, `status` is the per-platform `R CMD check`,
-and `platform_version` checks that the candidate for a platform hasn't been
-previously propagated. Any unsupported platforms as defined in the
-`DESCRIPTION` result in `FALSE`. Platforms not distributed by Bioconductor
-result in `NA`.
+| Element       | Required | Description                                       |
+|---------------|----------|---------------------------------------------------|
+| `package`     | x        | Package name                                      |
+| `universe`    | x        | r-universe universe name                          |
+| `jobs`        | x        | A data.frame of r-universe job data               |
+| `source_path` | x        | Path to the extracted source package              |
+| `gitlfs`      |          | true if package uses GIT LFS                      |
+| `criteria`    |          | A criteria list, defaults to `default_criteria()` |
 
-The propagation function is `check_propagation(args)`. `args` expects a named
-list with the following information:
+The `universe` determines the Bioconductor branch internally.
+Bioconductor’s published package data is always fetched live.
 
-Note: This example uses data from the API but `check_propagation()` will be
-run in bioc-checks
+## Design
 
-```
+The package has a default set of propagation criteria but can allow
+additional criteria to be specified or excluded. There are two types of
+criteria operating at different levels. Unlike platform criteria, such
+as `status`, that independently evaluate the `R CMD check` result of the
+package on a platform, gate criteria, such as `package_version` or
+`no_remotes`, check for package-level problems that render the
+propagation as `FALSE` for all platforms.
+
+    GATES (once, package-level)
+      vignettes, package_version, no_large_files, no_gitlfs,
+      no_additional_repositories, no_remotes, no_secrets
+            |
+       any fail? -> every row's propagate = FALSE
+            |
+       all pass
+            v
+    PLATFORM CRITERIA (each _jobs row, independently)
+      status, unsupported, platform_version
+            |
+       all pass -> that row's propagate = TRUE
+
+The result of `check_propagation` is the `_jobs` data.frame with an
+extra `propagate` column that is `TRUE`, `FALSE` or `NA` (see below).
+
+### Details
+
+- Unsupported platforms in `Config/Bioconductor/UnsupportedPlatforms`
+  evaluate to `FALSE`
+- In R Universe, vignettes are checked in the `source` job
+- The package version for a platform is evaluated by the
+  `platform_version` criteria to prevent a version from being propagated
+  again
+- OS-r_version-arch combinations not valid for a given Bioconductor
+  branch evaluate to `NA`
+
+#### Default criteria
+
+``` r
 library(BiocPropagate)
 
-pkg <- jsonlite::fromJSON("https://bioc-release.r-universe.dev/rtracklayer/json")
+criteria <- default_criteria()
+names(criteria$gates)
+#> [1] "vignettes"                  "package_version"           
+#> [3] "no_large_files"             "no_gitlfs"                 
+#> [5] "no_additional_repositories" "no_remotes"                
+#> [7] "no_secrets"
+names(criteria$platform)
+#> [1] "status"           "unsupported"      "platform_version"
+```
+
+#### Additional criteria
+
+Additional criteria may be added. Gates may also be removed.
+
+``` r
+criteria <- default_criteria()
+
+# Add
+criteria <- register_criterion(
+    criteria, "always_pass",
+    function(pkg_data, branch, bioc_pkg_data, source_path)
+        list(pass = TRUE, message = NA_character_),
+        type = "gates"
+    )
+names(criteria$gates)
+
+# Remove
+criteria <- unregister_gates(criteria, "always_pass")
+names(criteria$gates)
+```
+
+Packages granted exemptions from gate-level criteria can also be defined
+in an exemptions.txt DCF file in the package manifest with the following
+format:
+
+    # manifest/exemptions.txt
+    Package: package1
+    Exemptions: no_large_files, no_remotes
+
+    Package: package2
+    Exemptions: no_remotes
+
+Note: A deploy key should be provided to the organization building the
+universe if the manifest is private.
+
+## Example
+
+We’ll do an example with live `_jobs` data from r-universe’s public JSON
+API. `DESCRIPTION` is reconstructed from the same payload and the result
+will be based on the default criteria and exemptions for
+*[flowCore](https://bioconductor.org/packages/3.25/flowCore)*, which is
+exempt from `no_large_files`.
+
+``` r
+library(BiocPropagate)
+
+pkg <- jsonlite::fromJSON("https://bioc-release.r-universe.dev/api/packages/flowCore")
 
 dir <- tempfile()
 dir.create(dir)
@@ -44,57 +129,38 @@ writeLines(
 )
 
 args <- list(
-    package = pkg[["Package"]],	# package name
-    universe = "bioc-release",	# r universe name
-    jobs = jobs,				# from r-universe
-    source_path = dir			# path to source so that we can check the DESCRIPTION file
+    package = pkg[["Package"]],
+    universe = "bioc-release",
+    jobs = pkg[["_jobs"]],
+    gitlfs = ifelse("_gitlfs" %in% names(pkg), pkg[["_gitlfs"]], FALSE),
+    source_path = dir
 )
 
 propagation <- check_propagation(args)
+#> propagation check failed for flowCore -- gate 'package_version': version 2.26.0 is not a valid propagation over 2.26.0
+#> propagation check failed for flowCore -- gate 'no_gitlfs': Package uses gitlfs: FALSE
 print(propagation)
-##            job time                 config     r check   artifact propagate
-## 1  99139136439  216            bioc-checks 4.6.1 ERROR 9719028444        NA
-## 2  99139136414  173      linux-devel-arm64 4.7.0    OK 9719020200        NA
-## 3  99139136455  313     linux-devel-x86_64 4.7.0    OK 9719049015        NA
-## 4  99139136453  185    linux-release-arm64 4.6.1    OK 9719022539      TRUE
-## 5  99139136378  244   linux-release-x86_64 4.6.1    OK 9719034420      TRUE
-## 6  99139136444  172     macos-oldrel-arm64 4.5.3    OK 9719019271        NA
-## 7  99139136474  434    macos-oldrel-x86_64 4.5.3    OK 9719076534        NA
-## 8  99139136404  136    macos-release-arm64 4.6.1    OK 9719012015      TRUE
-## 9  99139136480  351   macos-release-x86_64 4.6.1    OK 9719065623      TRUE
-## 10 99138641621  245                 source 4.6.1    OK 9718981856        NA
-## 11 99139136468  143           wasm-release 4.6.0    OK 9719012984        NA
-## 12 99139136557  277    windows-devel-arm64 4.7.0    OK 9719041528        NA
-## 13 99139136403  201   windows-devel-x86_64 4.7.0    OK 9719025405        NA
-## 14 99139136442  159  windows-oldrel-x86_64 4.5.3    OK 9719017026        NA
-## 15 99139136431  294  windows-release-arm64 4.6.1    OK 9719045068      TRUE
-## 16 99139136408  178 windows-release-x86_64 4.6.1    OK 9719020631      TRUE
-
-# another example against a recent build of BiocCheck
-# note since it has a universal build, it doesn't display arch-specific builds
-##            job time                 config     r check   artifact propagate
-## 1  99075675783  184            bioc-checks 4.6.1  NOTE 9711984248        NA
-## 2  99075675798  398     linux-devel-x86_64 4.7.0  NOTE 9712027909        NA
-## 3  99075675750  325   linux-release-x86_64 4.6.1  NOTE 9712012642     FALSE
-## 4  99075675789  221     macos-oldrel-arm64 4.5.3  NOTE 9711992204        NA
-## 5  99075675759  225    macos-release-arm64 4.6.1  NOTE 9711993015     FALSE
-## 6  99075221441  255                 source 4.6.1    OK 9711944533        NA
-## 7  99075675752  163           wasm-release 4.6.0    OK 9711979807        NA
-## 8  99075675767  253   windows-devel-x86_64 4.7.0  NOTE 9711998583        NA
-## 9  99075675792  229  windows-oldrel-x86_64 4.5.3  NOTE 9711993921        NA
-## 10 99075675770  242 windows-release-x86_64 4.6.1  NOTE 9711996252     FALSE
+#>             job time                config     r   check    artifact propagate
+#> 1  138807806400  182           bioc-checks 4.6.2 WARNING 14969650972        NA
+#> 2  138807806501  232     linux-devel-arm64 4.7.0 WARNING 14969905697        NA
+#> 3  138807806512  308    linux-devel-x86_64 4.7.0 WARNING 14970030626        NA
+#> 4  138807806428  223   linux-release-arm64 4.6.2 WARNING 14968114590     FALSE
+#> 5  138807806382  355  linux-release-x86_64 4.6.2 WARNING 14968284894     FALSE
+#> 6  138807806695  213    macos-oldrel-arm64 4.5.3 WARNING 14969311909        NA
+#> 7  138807806593  338   macos-oldrel-x86_64 4.5.3 WARNING 14969002577        NA
+#> 8  138807806594  235   macos-release-arm64 4.6.2 WARNING 14968633944     FALSE
+#> 9  138807806637  403  macos-release-x86_64 4.6.2 WARNING 14969927422     FALSE
+#> 10 138805081313  289                source 4.6.2      OK 14969365436        NA
+#> 11 138807806352  129          wasm-release 4.6.0    FAIL                    NA
+#> 12 138807806658  432   windows-devel-arm64 4.7.0 WARNING 14968269962        NA
+#> 13 138807806614  273  windows-devel-x86_64 4.7.0 WARNING 14969950713        NA
+#> 14 138807806445  258 windows-oldrel-x86_64 4.5.3 WARNING 14970065437        NA
+#>  [ reached 'max' / getOption("max.print") -- omitted 2 rows ]
 ```
 
-Additional functionality exists to exempt a package from gates, such as the
-restriction for large files. It requires an `exemptions.txt` in the package
-manifest (from Bioconductor). So it clones the manifest to check for
-exemptions when check_propagation runs.
+## Decisions from the Bioconductor registry
 
-```
-# manifest/exemptions.txt
-Package: package1
-Exemptions: no_large_files
-
-Package: package2
-Exemptions: no_large_files
-```
+`check_propagation()` evaluates the criteria locally. The Bioconductor
+registry also records the decision its own propagation gate made for
+each package; the `BiocRegistry` package reports it, with
+`biocGateDecisions()`, `biocCheckResults()` and `biocPkgRegistryInfo()`.
