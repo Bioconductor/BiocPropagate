@@ -32,15 +32,15 @@ published package data is always fetched live.
 
 The package has a default set of propagation criteria but can allow additional
 criteria to be specified or excluded. There are two types of criteria operating
-at different levels. Unlike platform criteria, such as `platform_status` that
+at different levels. Unlike platform criteria, such as `status`, that
 independently evaluate the `R CMD check` result of the package on a platform,
-gate criteria, such as `valid_version` or `no_remotes`, check for package-level
+gate criteria, such as `package_version` or `no_remotes`, check for package-level
 problems that render the propagation as `FALSE` for all platforms.
 
 ```
 GATES (once, package-level)
-  vignettes, version, no_large_files, no_remotes,
-  no_secrets, no_merge_conflicts
+  vignettes, package_version, no_large_files, no_gitlfs,
+  no_additional_repositories, no_remotes, no_secrets
         |
    any fail? -> every row's propagate = FALSE
         |
@@ -53,7 +53,7 @@ PLATFORM CRITERIA (each _jobs row, independently)
 ```
 
 The result of `check_propagation` is the `_jobs` data.frame with an extra
-`propagate` column that is `TRUE` or `FALSE`.
+`propagate` column that is `TRUE`, `FALSE` or `NA` (see below).
 
 ### Details
 
@@ -65,9 +65,9 @@ criteria to prevent a version from being propagated again
 - OS-r_version-arch combinations not valid for a given Bioconductor branch
 evaluate to `NA`
 
-#### Default critera
+#### Default criteria
 
-```{r default_critera}
+```{r default_criteria}
 library(BiocPropagate)
 
 criteria <- default_criteria()
@@ -75,7 +75,7 @@ names(criteria$gates)
 names(criteria$platform)
 ```
 
-#### Additional critera
+#### Additional criteria
 
 Additional criteria may be added. Gates may also be removed.
 
