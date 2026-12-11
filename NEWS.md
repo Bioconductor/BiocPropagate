@@ -1,5 +1,8 @@
 # BiocPropagate 0.99.8
 
+* Fixed the `no_gitlfs` gate, which failed every package whose `gitlfs` was
+  `FALSE`, the default in `check_propagation()`. It now fails only when
+  `gitlfs` is `TRUE`.
 * Removed the r-universe pre-flight checks `valid_version()`,
   `is_incremental()`, `runiverse_status()` and `runiverse_ok()`. The
   propagation gates in `check_propagation()` cover the version-bump and

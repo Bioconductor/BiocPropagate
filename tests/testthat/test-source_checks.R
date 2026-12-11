@@ -49,13 +49,21 @@ test_that(".check_no_additional_repositories fails and lists all entries for mul
 
 test_that(".check_no_gitlfs passes when gitlfs is absent", {
     result <- .check_no_gitlfs(list(`_gitlfs` = NULL), "devel", NULL, NULL)
-    expect_true(result$pass)
+    expect_true(result[["pass"]])
 })
 
-test_that(".check_no_gitlfs fails when gitlfs is declared", {
-    result <- .check_no_gitlfs(list(`_gitlfs`= TRUE), "devel", NULL, NULL)
-    expect_false(result$pass)
-    expect_match(result$message, "TRUE")
+test_that(".check_no_gitlfs passes when gitlfs is FALSE or NA", {
+    result <- .check_no_gitlfs(list(`_gitlfs` = FALSE), "devel", NULL, NULL)
+    expect_true(result[["pass"]])
+    expect_identical(result[["message"]], NA_character_)
+    result <- .check_no_gitlfs(list(`_gitlfs` = NA), "devel", NULL, NULL)
+    expect_true(result[["pass"]])
+})
+
+test_that(".check_no_gitlfs fails when gitlfs is TRUE", {
+    result <- .check_no_gitlfs(list(`_gitlfs` = TRUE), "devel", NULL, NULL)
+    expect_false(result[["pass"]])
+    expect_match(result[["message"]], "Git LFS")
 })
 
 test_that(".check_no_remotes passes when Remotes is absent", {

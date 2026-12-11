@@ -78,20 +78,13 @@
 #'
 #' @examples
 #' .check_no_gitlfs(list(`_gitlfs` = TRUE), "devel", NULL, NULL)
-#' .check_no_gitlfs(list(`_gitlfs`= NA_character_), "devel", NULL, NULL)
+#' .check_no_gitlfs(list(`_gitlfs` = FALSE), "devel", NULL, NULL)
 .check_no_gitlfs <- function(pkg_data, branch, bioc_pkg_data, source_path) {
-    gitlfs <- tryCatch(pkg_data[["_gitlfs"]], error = function(e) NULL)
-
-    if (is.null(gitlfs) || !length(gitlfs))
+    ## only TRUE fails: FALSE, NA and a missing `_gitlfs` all pass
+    if (!isTRUE(pkg_data[["_gitlfs"]]))
         return(list(pass = TRUE, message = NA_character_))
 
-    gitlfs <- gitlfs[!is.na(gitlfs) & nzchar(gitlfs)]
-    if (!length(gitlfs))
-        return(list(pass = TRUE, message = NA_character_))
-
-    list(pass = FALSE, message = glue::glue(
-        "Package uses gitlfs: {paste(gitlfs, collapse = ', ')}"
-    ))
+    list(pass = FALSE, message = "Package uses Git LFS")
 }
 
 #' @noRd
