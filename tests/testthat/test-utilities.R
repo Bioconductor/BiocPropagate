@@ -21,7 +21,17 @@ test_that(".bioc_branch_to_git_branch returns devel", {
                  .bioc_branch_to_git_branch("devel"))
 })
 
-test_that(".bioc_branch_to_git_branch returns RELEASE_3_23", {
-    expect_equal("RELEASE_3_23",
-                 .bioc_branch_to_git_branch("release"))
+test_that(".bioc_branch_to_git_branch formats a release as RELEASE_X_Y", {
+    local_mocked_bindings(
+        .branch_bioc_version = function(branch) package_version("3.99")
+    )
+    expect_identical(.bioc_branch_to_git_branch("release"), "RELEASE_3_99")
+})
+
+test_that(".bioc_branch_to_git_branch maps 'release' to the current release", {
+    skip_if_offline()
+    map <- BiocManager:::.version_map()
+    release <- map[["Bioc"]][match("release", map[["BiocStatus"]])]
+    expected <- paste0("RELEASE_", gsub(".", "_", release, fixed = TRUE))
+    expect_identical(.bioc_branch_to_git_branch("release"), expected)
 })
